@@ -21,6 +21,7 @@ $ xsdata generate samples/order.xsd --output plantuml --package samples
 
 ```
 @startuml
+set separator none
 
 class Items {
     +item : item[]
@@ -54,7 +55,7 @@ class comment {
 }
 class purchaseOrder {
 }
-purchaseOrder *- PurchaseOrderType
+PurchaseOrderType <|-- purchaseOrder
 
 @enduml
 ```
