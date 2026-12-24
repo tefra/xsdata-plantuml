@@ -16,7 +16,7 @@ wsdl definitions and directly from xml documents.
 ```console
 $ pip install xsdata-plantuml
 
-$ xsdata samples/order.xsd --output plantuml --package samples
+$ xsdata generate samples/order.xsd --output plantuml --package samples
 ```
 
 ```

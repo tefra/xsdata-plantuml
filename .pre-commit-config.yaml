@@ -1,28 +1,29 @@
-exclude: tests/fixtures
+exclude: samples/order.svg
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
       - id: debug-statements
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.7.0
+    rev: v0.17.7
     hooks:
-      - id: ruff
-        args: [ --fix, --show-fixes ]
+      - id: ruff-check
+        args: [ --fix, --show-fixes]
       - id: ruff-format
+        types_or: [python, pyi]
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.12.1
+    rev: v2.4.1
     hooks:
       - id: mypy
-  - repo: https://github.com/PyCQA/doc8
-    rev: v1.1.2
-    hooks:
-      - id: doc8
-  - repo: https://github.com/pre-commit/mirrors-prettier
-    rev: v4.0.0-alpha.8
+        files: ^(xsdata_plantuml/)
+        additional_dependencies:
+          - xsdata
+        args: [ "--check-untyped-defs", "--ignore-missing-imports" ]
+  - repo: https://github.com/rbubley/mirrors-prettier
+    rev: v3.10.2
     hooks:
       - id: prettier
         types_or: [markdown]
