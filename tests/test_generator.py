@@ -1,11 +1,11 @@
-import os
+from contextlib import chdir
 from pathlib import Path
 
 from click.testing import CliRunner
-
 from xsdata.cli import cli
 from xsdata.models.config import GeneratorConfig
 from xsdata.utils.testing import ClassFactory, FactoryTestCase
+
 from xsdata_plantuml.generator import PlantUmlGenerator
 
 
@@ -52,10 +52,13 @@ class PlantUmlGeneratorTests(FactoryTestCase):
         self.assertEqual(output, actual[0][2])
 
     def test_integration(self):
-        runner = CliRunner()
-        os.chdir(Path(__file__).parent.parent)
-        file = Path(__file__).parent.parent.joinpath("samples/order.xsd").absolute()
-        result = runner.invoke(cli, [str(file), "-o", "plantuml", "-p", "samples"])
+        root = Path(__file__).parent.parent
+        diagram = root.joinpath("samples/order.pu")
+        expected = diagram.read_text()
+        args = ["generate", "samples/order.xsd", "-o", "plantuml", "-p", "samples"]
 
-        expected = "Generating package: samples.order"
-        self.assertIn(expected, result.output)
+        with chdir(root):
+            result = CliRunner().invoke(cli, args)
+
+        self.assertIn("Generating package: samples.order", result.output)
+        self.assertEqual(expected, diagram.read_text())

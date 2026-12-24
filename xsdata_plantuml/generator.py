@@ -1,8 +1,7 @@
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Iterator, List
 
 from jinja2 import Environment, FileSystemLoader
-
 from xsdata.codegen.models import Class
 from xsdata.codegen.resolver import DependenciesResolver
 from xsdata.formats.mixins import AbstractGenerator, GeneratorResult
@@ -17,7 +16,7 @@ class PlantUmlGenerator(AbstractGenerator):
         tpl_dir = Path(__file__).parent.joinpath("templates")
         self.env = Environment(loader=FileSystemLoader(str(tpl_dir)), autoescape=False)
 
-    def render(self, classes: List[Class]) -> Iterator[GeneratorResult]:
+    def render(self, classes: list[Class]) -> Iterator[GeneratorResult]:
         """Return an iterator of the generated results."""
         packages = {obj.qname: obj.target_module for obj in classes}
         resolver = DependenciesResolver(registry=packages)
@@ -30,7 +29,7 @@ class PlantUmlGenerator(AbstractGenerator):
             )
 
     def render_module(
-        self, resolver: DependenciesResolver, classes: List[Class]
+        self, resolver: DependenciesResolver, classes: list[Class]
     ) -> str:
         """Render the source code for the target module."""
         resolver.process(classes)
@@ -38,7 +37,7 @@ class PlantUmlGenerator(AbstractGenerator):
         output = self.env.get_template("module.jinja2").render(output=output)
         return f"{output}\n"
 
-    def render_classes(self, classes: List[Class]) -> str:
+    def render_classes(self, classes: list[Class]) -> str:
         """Render the source code of the classes."""
         load = self.env.get_template
         classes = sorted(classes, key=lambda x: x.name)

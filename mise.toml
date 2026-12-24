@@ -1,0 +1,15 @@
+[tools]
+python = "3.11"
+uv = "latest"
+
+[env]
+_.python.venv = { path = ".venv", create = true }
+
+[tasks.install]
+description = "Install dependencies"
+alias = "i"
+run = "uv pip install -e .[test]"
+
+[tasks.render]
+description = "Render the sample diagram"
+run = "docker run --rm -i plantuml/plantuml:1.2026.10 -tsvg -pipe < samples/order.pu > samples/order.svg"
