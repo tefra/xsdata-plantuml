@@ -35,6 +35,7 @@ class PlantUmlGeneratorTests(FactoryTestCase):
 
         output = (
             "@startuml\n"
+            "set separator none\n"
             "\n"
             "class class_B {\n"
             "    +attr_B : string\n"
