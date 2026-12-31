@@ -7,7 +7,7 @@ include = ["xsdata_plantuml*"]
 
 [project]
 name = "xsdata_plantuml"
-description = "xsdata PlantUML generator"
+description = "Generate PlantUML class diagrams from XML schemas, WSDL, DTD, XML and JSON"
 authors = [{name = "Christodoulos Tsoulloftas", email = "chris@komposta.net"}]
 license = "MIT"
 license-files = ["LICENSE"]
